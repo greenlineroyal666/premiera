@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Discover East Africa with Premier Airlines. Find flights to Nairobi, Mogadishu, Juba, Entebbe and Hargeisa."
+    />
+    <title>Premier Airlines — Discover the skies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js?v=5" defer></script>
+  </head>
+  <body>
+    <div class="direct-strip"><span class="direct-dot"></span> Book direct with Premier Airlines <a href="tel:+254709007000">Call centre &nbsp; +254 709 007 000</a></div>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Premier Airlines home">
+        <img class="brand-logo" src="https://cdn.main.go7.io/xbnmepjz41i2msnjqht612bk/attachments/c5vqs0qa8n26jp6gjf9xwrvr-logo-flyp.svg" alt="Premier Airlines — Discover the skies" />
+      </a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#why-premier">About us</a>
+        <a href="#destinations">Destinations</a>
+        <a href="https://cdn.main.go7.io/xbnmepjz41i2msnjqht612bk/attachments/agbf8dh2eb4zqax0mx8l1i26-premier-airlines-timetable-2026-v6-sm.pdf" target="_blank" rel="noreferrer">Timetable</a>
+        <a href="#footer">Contact us</a>
+        <a href="#manage-booking">Agent login</a>
+        <a href="#footer">News</a>
+        <a href="#footer">Careers</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button currency-button" aria-label="Currency: US dollars">USD
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3.5 12h17M12 3c2.4 2.5 3.5 5.5 3.5 9S14.4 18.5 12 21c-2.4-2.5-3.5-5.5-3.5-9S9.6 5.5 12 3Z"></path></svg>
+        </button>
+        <a class="account-link" href="#manage-booking">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.7-3.4 3.2-5.2 7-5.2s6.3 1.8 7 5.2"></path></svg>
+          <span>Login / SignUp</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <h1 id="hero-title">Welcome aboard!</h1>
+          <p class="hero-subtitle">Experience seamless flights across Nairobi, Juba, Entebbe, and Mogadishu.</p>
+        </div>
+
+        <form class="booking-card" id="flight-search">
+          <div class="booking-topline">
+            <div class="trip-options" role="radiogroup" aria-label="Trip type">
+              <label><input type="radio" name="trip" value="round-trip" checked /><span class="radio-mark"></span>Round trip</label>
+              <label><input type="radio" name="trip" value="one-way" /><span class="radio-mark"></span>One way</label>
+            </div>
+            <span class="booking-caption"></span>
+          </div>
+          <div class="booking-fields">
+            <label class="field location-field">
+              <span>From</span>
+              <select name="origin" required aria-label="Origin">
+                <option value="" selected disabled>Select origin</option>
+                <option value="Nairobi">Nairobi · NBO</option>
+                <option value="Mogadishu">Mogadishu · MGQ</option>
+                <option value="Juba">Juba · JUB</option>
+                <option value="Entebbe">Entebbe · EBB</option>
+                <option value="Hargeisa">Hargeisa · HGA</option>
+              </select>
+            </label>
+            <button type="button" class="swap-button" aria-label="Swap origin and destination">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"></path><path d="M19 7 5 17"></path></svg>
+            </button>
+            <label class="field location-field">
+              <span>To</span>
+              <select name="destination" required aria-label="Destination">
+                <option value="" selected disabled>Select destination</option>
+                <option value="Nairobi">Nairobi · NBO</option>
+                <option value="Mogadishu">Mogadishu · MGQ</option>
+                <option value="Juba">Juba · JUB</option>
+                <option value="Entebbe">Entebbe · EBB</option>
+                <option value="Hargeisa">Hargeisa · HGA</option>
+              </select>
+            </label>
+            <label class="field date-field">
+              <span>Departure</span>
+              <input type="date" name="departure" required aria-label="Departure date" />
+            </label>
+            <label class="field date-field return-field">
+              <span>Return</span>
+              <input type="date" name="return" required aria-label="Return date" />
+            </label>
+            <div class="passenger-wrap">
+              <button type="button" class="field passenger-button" aria-expanded="false">
+                <span>Passengers</span><strong id="passenger-summary">1 Adult</strong>
+              </button>
+              <div class="passenger-popover" hidden>
+                <div class="passenger-row"><span><strong>Adults</strong><small>Age 12+</small></span><div class="stepper"><button type="button" data-count="adults" data-step="-1" aria-label="Remove adult">−</button><span id="adults-value">1</span><button type="button" data-count="adults" data-step="1" aria-label="Add adult">+</button></div></div>
+                <div class="passenger-row"><span><strong>Children</strong><small>Ages 2–11</small></span><div class="stepper"><button type="button" data-count="children" data-step="-1" aria-label="Remove child">−</button><span id="children-value">0</span><button type="button" data-count="children" data-step="1" aria-label="Add child">+</button></div></div>
+                <div class="passenger-row"><span><strong>Infants</strong><small>Under 2</small></span><div class="stepper"><button type="button" data-count="infants" data-step="-1" aria-label="Remove infant">−</button><span id="infants-value">0</span><button type="button" data-count="infants" data-step="1" aria-label="Add infant">+</button></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="booking-bottom">
+            <p class="form-message" aria-live="polite"></p>
+            <button class="button button-primary search-button" type="submit">Find flights <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="destinations section-wrap" id="destinations">
+        <div class="section-heading">
+          <div>
+            <h2>Premier Airlines Destinations</h2>
+            <p class="destinations-intro">Discover the beauty of East Africa with our frequent and reliable flight network serving Nairobi, Juba, Entebbe, Mogadishu and Hargeisa.</p>
+          </div>
+        </div>
+        <div class="destination-grid">
+          <a class="destination-card" href="#flight-search" data-destination="Nairobi">
+            <img src="https://cdn.main.go7.io/xbnmepjz41i2msnjqht612bk/attachments/naxffn4n21fx01efz64rys0d-premier-airlines-destination-banner-nairobi-1.max.jpg" alt="Flights to Nairobi" />
+          </a>
+          <a class="destination-card" href="#flight-search" data-destination="Mogadishu">
+            <img src="https://cdn.main.go7.io/xbnmepjz41i2msnjqht612bk/attachments/ngre7sos6xp44h70iqrm23yb-premier-airlines-destination-banner-mogadishu-1.max.jpg" alt="Flights to Mogadishu" />
+          </a>
+          <a class="destination-card" href="#flight-search" data-destination="Juba">
+            <img src="https://cdn.main.go7.io/xbnmepjz41i2msnjqht612bk/attachments/kekc48tby94shvpvanj7mpr3-premier-airlines-destination-banner-juba-1.max.jpg" alt="Flights to Juba" />
+          </a>
+          <a class="destination-card" href="#flight-search" data-destination="Entebbe">
+            <img src="https://cdn.main.go7.io/xbnmepjz41i2msnjqht612bk/attachments/kg99sbdi252y2ds32308alez-premier-airlines-destination-banner-entebbe-2.max.jpg" alt="Flights to Entebbe" />
+          </a>
+        </div>
+        <div class="fare-row" aria-label="East Africa flight fares">
+          <div class="fare-heading">
+            <span>East Africa fares</span>
+            <h3>Fly East Africa with Premier Airlines</h3>
+          </div>
+          <div class="fare-grid">
+            <a class="fare-card" href="#flight-search" data-destination="Juba">
+              <span class="fare-route"><span aria-hidden="true">🇸🇸</span> Juba - Nairobi</span>
+              <strong>USD 235</strong>
+            </a>
+            <a class="fare-card" href="#flight-search" data-destination="Mogadishu">
+              <span class="fare-route"><span aria-hidden="true">🇸🇴</span> Mogadishu - Nairobi</span>
+              <strong>USD 250</strong>
+            </a>
+            <a class="fare-card" href="#flight-search" data-destination="Hargeisa">
+              <span class="fare-route"><span aria-hidden="true">🇸🇴</span> Hargeisa - Nairobi</span>
+              <strong>USD 306</strong>
+            </a>
+            <a class="fare-card" href="#flight-search" data-destination="Entebbe">
+              <span class="fare-route"><span aria-hidden="true">🇺🇬</span> Entebbe - Nairobi</span>
+              <strong>USD 168</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="why-section" id="why-premier">
+        <div class="why-copy">
+          <h2>Why Fly With Premier Airlines?</h2>
+          <p class="why-intro">We go above and beyond to ensure your journey is comfortable, safe, and memorable.</p>
+          <div class="benefit-list">
+            <div class="benefit"><img class="benefit-icon" src="https://cdn.main.go7.io/xbnmepjz41i2msnjqht612bk/attachments/vq3fkccnn94b3okmf5n8jo2v-icon-2.full.png" alt="" /><div><h3>Premier Destination</h3><p>On-time departures. Guaranteed flights. And zero hidden fees from Nairobi to Juba, Mogadishu, and beyond.</p></div></div>
+            <div class="benefit"><img class="benefit-icon" src="https://cdn.main.go7.io/xbnmepjz41i2msnjqht612bk/attachments/j013ckubsqmy9w9vfeiz9fkd-icon-1.full.png" alt="" /><div><h3>Customer Service</h3><p>Dedicated support whenever you need it. Fast, friendly assistance every step of your journey.</p></div></div>
+            <div class="benefit"><img class="benefit-icon" src="https://cdn.main.go7.io/xbnmepjz41i2msnjqht612bk/attachments/q25tmo2t6d2n1jbicbpzkp2l-icon-3.full.png" alt="" /><div><h3>Premier Flexibility</h3><p>Plans change; we make it simple. Flexible options designed around your schedule.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="experience-row">
+        <section class="story-carousel" aria-label="Explore our destinations" data-slide="0">
+          <div class="story-shade"></div>
+          <button class="story-control story-previous" type="button" aria-label="Previous slide">←</button>
+          <div class="story-copy" aria-live="polite">
+            <h2>Fly Beyond the Expected</h2>
+            <p>Discover destinations rich in culture, movement, and moments worth remembering.</p>
+          </div>
+          <button class="story-control story-next" type="button" aria-label="Next slide">→</button>
+          <div class="story-dots" role="group" aria-label="Choose a slide">
+            <button type="button" aria-label="Slide 1" aria-current="true"></button>
+            <button type="button" aria-label="Slide 2"></button>
+            <button type="button" aria-label="Slide 3"></button>
+          </div>
+        </section>
+
+      <section class="reservation-section" id="manage-booking">
+        <div class="reservation-heading">
+          <h2>Find Your Reservation</h2>
+          <p>Enter your record locator (PNR) and surname</p>
+        </div>
+        <form class="reservation-form" id="manage-form">
+          <label class="field"><span>Last name *</span><input name="surname" placeholder="e.g. Doe" required /></label>
+          <label class="field"><span>Booking reference *</span><input name="booking" placeholder="Enter booking reference number" required /></label>
+          <button class="button button-primary" type="submit">Manage booking <span aria-hidden="true">→</span></button>
+          <button class="login-trips" type="button">Log in to view my trips</button>
+          <p class="form-message manage-message" aria-live="polite"></p>
+        </form>
+      </section>
+      </div>
+
+      <section class="app-promo" aria-labelledby="app-title">
+        <div class="app-orbit"></div>
+        <div class="app-content">
+          <img class="app-brand" src="https://cdn.main.go7.io/xbnmepjz41i2msnjqht612bk/attachments/ul9o1k437gqpgdlr7sry2ls8-premier-logo-white.webp" alt="Premier Airlines – Discover the skies" />
+          <p class="app-badge"><span></span> Now on iPhone &amp; Android</p>
+          <h2 id="app-title">Fly smarter with<br />Premier Airlines.</h2>
+          <p>Book, check in, and access exclusive flight deals right from your phone. Download now!</p>
+          <div class="app-links"><a href="https://apps.apple.com/ke/app/premier-airlines/id6759621034"> <span>Download on the<strong>App Store</strong></span></a><a href="https://play.google.com/store/apps/details?id=io.go7.premier_app">▶ <span>GET IT ON<strong>Google Play</strong></span></a></div>
+        </div>
+      </section>
+
+      <section class="newsletter">
+        <div class="newsletter-inner">
+          <h2>Discover the skies. Land with a smile.</h2>
+          <p>Join our mailing list and be the first to know about our latest updates and promotions.</p>
+          <form id="newsletter-form" class="newsletter-form is-collapsed">
+            <label class="visually-hidden" for="newsletter-email">Your email address</label>
+            <input id="newsletter-email" type="email" placeholder="Your email address" required />
+            <button type="button" aria-label="Subscribe">Subscribe</button>
+          </form>
+          <p class="form-message newsletter-message" aria-live="polite"></p>
+        </div>
+      </section>
+      <div class="footer-image" aria-hidden="true"></div>
+    </main>
+
+    <div class="booking-flow" id="booking-flow" hidden>
+      <div class="booking-flow-backdrop"></div>
+      <section class="booking-flow-panel" role="dialog" aria-modal="true" aria-labelledby="booking-flow-title">
+        <button type="button" class="flow-close" aria-label="Close booking flow">×</button>
+        <div class="flow-progress" aria-label="Booking progress">
+          <span class="active">1. Seats</span>
+          <span>2. Passenger details</span>
+          <span>3. Confirm</span>
+        </div>
+
+        <div class="flow-step flow-seats active" data-step="seats">
+          <div class="flow-heading">
+            <div>
+              <p class="flow-eyebrow">Choose your seats</p>
+              <h2 id="booking-flow-title">Select seats for your journey</h2>
+            </div>
+            <div class="flow-price"><span>Trip total</span><strong id="seat-trip-total">USD 0</strong></div>
+          </div>
+          <div class="seat-layout">
+            <aside class="seat-summary">
+              <h3>Trip summary</h3>
+              <div id="seat-trip-summary"></div>
+              <div class="seat-legend">
+                <span><i class="seat-dot available"></i>Available</span>
+                <span><i class="seat-dot reserved"></i>Reserved</span>
+                <span><i class="seat-dot selected"></i>Selected</span>
+              </div>
+            </aside>
+            <div class="plane">
+              <div class="plane-nose" aria-hidden="true"></div>
+              <div class="plane-grid-wrap">
+                <div class="column-labels" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span class="aisle-label">Aisle</span><span>D</span><span>E</span><span>F</span></div>
+                <div id="seat-grid" class="seat-grid" aria-label="Aircraft seats"></div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="button button-primary flow-confirm-seats" disabled>Confirm seats <span aria-hidden="true">→</span></button>
+        </div>
+
+        <div class="flow-step flow-details" data-step="details">
+          <div class="flow-heading">
+            <div>
+              <p class="flow-eyebrow">Passenger information</p>
+              <h2>Complete your details</h2>
+            </div>
+            <div class="flow-price"><span>Trip total</span><strong id="details-trip-total">USD 0</strong></div>
+          </div>
+          <div class="details-layout">
+            <aside class="booking-summary-card">
+              <h3>Trip summary</h3>
+              <div id="details-trip-summary"></div>
+              <div class="selected-seats-summary"><span>Selected seats</span><strong id="selected-seats-summary">None</strong></div>
+            </aside>
+            <form id="passenger-details-form" class="passenger-details-form">
+              <div id="passenger-fields"></div>
+              <button type="submit" class="button button-primary flow-confirm-booking">Confirm booking <span aria-hidden="true">→</span></button>
+            </form>
+          </div>
+        </div>
+
+        <div class="flow-step flow-confirmed" data-step="confirmed">
+          <div class="confirmed-state">
+            <div class="confirmed-icon" aria-hidden="true">✓</div>
+            <p class="flow-eyebrow">Booking prepared</p>
+            <h2>WhatsApp booking ready</h2>
+            <p>Your booking details are ready to send to our reservations team.</p>
+            <a id="whatsapp-link" class="button button-primary" href="#" target="_blank" rel="noreferrer">Continue on WhatsApp <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="site-footer" id="footer">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand brand-light" href="#">
+            <img class="footer-logo" src="https://cdn.main.go7.io/xbnmepjz41i2msnjqht612bk/attachments/o3h75naryuqa0rdw93jutcp8-premier-airlines-logo-white-250.full.png" alt="Premier Airlines" />
+          </a>
+          <p>Discover the skies</p>
+        </div>
+        <div class="footer-column"><h3>Where We Fly</h3><a href="#destinations">Flights To Juba</a><a href="#destinations">Flights To Entebbe</a><a href="#destinations">Flights To Mogadishu</a><a href="#destinations">Flights To Hargeisa</a><a href="#destinations">Flights To Nairobi</a></div>
+        <div class="footer-column"><h3>Quick Links</h3><a href="#footer">FAQ's</a><a href="#why-premier">Baggage Allowance</a><a href="https://cdn.main.go7.io/xbnmepjz41i2msnjqht612bk/attachments/agbf8dh2eb4zqax0mx8l1i26-premier-airlines-timetable-2026-v6-sm.pdf" target="_blank" rel="noreferrer">Flight Timetable</a><a href="#footer">News &amp; Updates</a><a href="#footer">Travel Information</a><a href="#footer">Privacy Policy</a></div>
+        <div class="footer-column social-column"><h3>Social Media</h3><div class="social-links"><a href="https://www.facebook.com/FlyPremierAir/" aria-label="Facebook">f</a><a href="https://www.tiktok.com/@flypremierairairlines" aria-label="TikTok">♪</a><a href="https://www.instagram.com/flypremierairline/" aria-label="Instagram">ig</a><a href="https://ke.linkedin.com/company/flypremierairlines" aria-label="LinkedIn">in</a></div><h4>Review us on TripAdvisor!</h4><a class="tripadvisor-link" href="https://www.tripadvisor.com/UserReview-g1-d34239858"><img src="https://cdn.main.go7.io/xbnmepjz41i2msnjqht612bk/attachments/et8priihai7n63sq0ebl1xey-tripadvisor-icon-3.one-sixth.png" alt="TripAdvisor" /></a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Premier Airlines. All rights reserved.</span><div><a href="#footer">Privacy</a><a href="#footer">Terms</a><span>Made for the journey.</span></div></div>
+    </footer>
+  </body>
+</html>
