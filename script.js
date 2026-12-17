@@ -86,6 +86,8 @@ const confirmSeatsButton = document.querySelector(".flow-confirm-seats");
 const passengerDetailsForm = document.querySelector("#passenger-details-form");
 const passengerFields = document.querySelector("#passenger-fields");
 const progressSteps = document.querySelectorAll(".flow-progress span");
+const sessionGrid = document.querySelector("#flight-session-grid");
+const selectSessionButton = document.querySelector(".flow-select-session");
 const fareByCity = {
   Juba: 235,
   Mogadishu: 250,
@@ -94,6 +96,7 @@ const fareByCity = {
 };
 let bookingData = null;
 let selectedSeats = [];
+let selectedSession = null;
 
 function getPassengerCount() {
   return passengerCounts.adults + passengerCounts.children + passengerCounts.infants;
@@ -188,11 +191,13 @@ function setFlowStep(stepName) {
     step.classList.toggle("active", step.dataset.step === stepName);
   });
   progressSteps.forEach((step, index) => {
-    step.classList.toggle("active",
-      (stepName === "seats" && index === 0) ||
-      (stepName === "details" && index === 1) ||
-      (stepName === "confirmed" && index === 2)
-    );
+    const activeIndex = {
+      sessions: 0,
+      seats: 1,
+      details: 2,
+      confirmed: 3,
+    }[stepName];
+    step.classList.toggle("active", index === activeIndex);
   });
   bookingFlow.querySelector(".booking-flow-panel").scrollTop = 0;
 }
@@ -206,6 +211,7 @@ function openBookingFlow() {
     tripType: formatTripType(),
     passengers: getPassengerCount(),
     fare: getRouteFare(),
+    session: null,
   };
 
   const total = getTripPrice();
@@ -213,8 +219,12 @@ function openBookingFlow() {
   document.querySelector("#details-trip-total").textContent = `USD ${total}`;
   document.querySelector("#seat-trip-summary").innerHTML = summaryMarkup(true);
   document.querySelector("#details-trip-summary").innerHTML = summaryMarkup(true);
+  document.querySelector("#session-fare").textContent = `USD ${getRouteFare()}`;
+  document.querySelector("#session-summary").innerHTML =
+    `<strong>${originSelect.value} → ${destinationSelect.value}</strong> · ${formatDate(departureInput.value)} · ${getPassengerCount()} passenger${getPassengerCount() === 1 ? "" : "s"}`;
+  renderFlightSessions();
   createRandomSeatGrid();
-  setFlowStep("seats");
+  setFlowStep("sessions");
   bookingFlow.hidden = false;
   document.body.style.overflow = "hidden";
   bookingFlow.querySelector(".flow-close").focus();
@@ -224,6 +234,44 @@ function closeBookingFlow() {
   bookingFlow.hidden = true;
   document.body.style.overflow = "";
 }
+
+function renderFlightSessions() {
+  const sessions = [
+    { period: "Morning", time: "08:30", arrive: "11:10", flight: "PRA 210" },
+    { period: "Afternoon", time: "14:15", arrive: "16:55", flight: "PRA 224" },
+    { period: "Evening", time: "19:40", arrive: "22:20", flight: "PRA 238" },
+  ];
+  selectedSession = null;
+  selectSessionButton.disabled = true;
+  sessionGrid.innerHTML = sessions.map((session, index) => `
+    <button type="button" class="flight-session" data-session="${index}">
+      <span class="session-period">${session.period}</span>
+      <span class="session-time">
+        <strong>${session.time}</strong>
+        <span>→</span>
+        <strong>${session.arrive}</strong>
+      </span>
+      <span class="session-route">${originSelect.value} → ${destinationSelect.value}</span>
+      <span class="session-direct">${session.flight} · Non-stop</span>
+    </button>
+  `).join("");
+
+  sessionGrid.querySelectorAll(".flight-session").forEach((button) => {
+    button.addEventListener("click", () => {
+      sessionGrid.querySelectorAll(".flight-session").forEach((item) => item.classList.remove("selected"));
+      button.classList.add("selected");
+      const session = sessions[Number(button.dataset.session)];
+      selectedSession = session;
+      selectSessionButton.disabled = false;
+    });
+  });
+}
+
+selectSessionButton.addEventListener("click", () => {
+  if (!selectedSession) return;
+  bookingData.session = `${selectedSession.period} · ${selectedSession.time}–${selectedSession.arrive} · ${selectedSession.flight}`;
+  setFlowStep("seats");
+});
 
 document.querySelector(".flow-close").addEventListener("click", closeBookingFlow);
 document.querySelector(".booking-flow-backdrop").addEventListener("click", closeBookingFlow);
@@ -302,6 +350,7 @@ passengerDetailsForm.addEventListener("submit", (event) => {
     "",
     `Trip type: ${bookingData.tripType}`,
     ...journeys,
+    `Flight session: ${bookingData.session || "Not selected"}`,
     `Departure: ${formatDate(bookingData.departure)}`,
     bookingData.returnDate ? `Return: ${formatDate(bookingData.returnDate)}` : "",
     `Fare per passenger: USD ${bookingData.fare}`,

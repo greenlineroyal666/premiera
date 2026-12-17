@@ -394,6 +394,73 @@ button { cursor: pointer; }
   display: flex;
 }
 .flow-confirm-seats:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.session-summary {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  color: #65737d;
+  background: #f7f8fa;
+  border: 1px solid #edf0f3;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.session-summary strong { color: #253846; }
+.flight-session-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.flight-session {
+  position: relative;
+  min-height: 150px;
+  padding: 18px;
+  text-align: left;
+  color: #253846;
+  background: #fff;
+  border: 1px solid #dfe6ea;
+  border-radius: 10px;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.flight-session:hover { transform: translateY(-2px); border-color: #8fa8c5; }
+.flight-session.selected {
+  border: 2px solid #164685;
+  box-shadow: 0 8px 20px rgba(22, 70, 133, .12);
+}
+.session-period {
+  display: block;
+  margin-bottom: 14px;
+  color: #164685;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.session-time {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.session-time strong { font-size: 20px; }
+.session-time span { color: #8a969f; font-size: 11px; }
+.session-route {
+  display: block;
+  margin-top: 12px;
+  color: #65737d;
+  font-size: 12px;
+}
+.session-direct {
+  display: block;
+  margin-top: 6px;
+  color: #2d6a4f;
+  font-size: 11px;
+  font-weight: 700;
+}
+.flow-select-session {
+  min-width: 220px;
+  margin: 24px 0 0 auto;
+  display: flex;
+}
+.flow-select-session:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 .details-layout {
   display: grid;
   grid-template-columns: 240px 1fr;
@@ -848,6 +915,8 @@ button { cursor: pointer; }
   .plane { min-height: 390px; padding: 20px 8px 24px; border-radius: 120px 120px 24px 24px; }
   .plane-grid-wrap { transform: scale(.88); transform-origin: top center; }
   .flow-confirm-seats { width: 100%; min-width: 0; }
+  .flight-session-grid { grid-template-columns: 1fr; }
+  .flow-select-session { width: 100%; min-width: 0; }
   .details-layout { grid-template-columns: 1fr; gap: 14px; }
   .booking-summary-card { padding: 16px; }
   .passenger-fields-grid { grid-template-columns: 1fr; }

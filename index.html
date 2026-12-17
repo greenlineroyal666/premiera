@@ -16,7 +16,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
-    <script src="script.js?v=5" defer></script>
+    <script src="script.js?v=6" defer></script>
   </head>
   <body>
     <div class="direct-strip"><span class="direct-dot"></span> Book direct with Premier Airlines <a href="tel:+254709007000">Call centre &nbsp; +254 709 007 000</a></div>
@@ -236,12 +236,26 @@
       <section class="booking-flow-panel" role="dialog" aria-modal="true" aria-labelledby="booking-flow-title">
         <button type="button" class="flow-close" aria-label="Close booking flow">×</button>
         <div class="flow-progress" aria-label="Booking progress">
-          <span class="active">1. Seats</span>
-          <span>2. Passenger details</span>
-          <span>3. Confirm</span>
+          <span class="active">1. Flight</span>
+          <span>2. Seats</span>
+          <span>3. Passenger details</span>
+          <span>4. Confirm</span>
         </div>
 
-        <div class="flow-step flow-seats active" data-step="seats">
+        <div class="flow-step flow-sessions active" data-step="sessions">
+          <div class="flow-heading">
+            <div>
+              <p class="flow-eyebrow">Available flights</p>
+              <h2>Choose a flight session</h2>
+            </div>
+            <div class="flow-price"><span>Starting from</span><strong id="session-fare">USD 0</strong></div>
+          </div>
+          <div class="session-summary" id="session-summary"></div>
+          <div class="flight-session-grid" id="flight-session-grid"></div>
+          <button type="button" class="button button-primary flow-select-session" disabled>Select flight <span aria-hidden="true">→</span></button>
+        </div>
+
+        <div class="flow-step flow-seats" data-step="seats">
           <div class="flow-heading">
             <div>
               <p class="flow-eyebrow">Choose your seats</p>
