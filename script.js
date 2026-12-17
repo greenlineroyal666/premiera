@@ -13,6 +13,30 @@ const today = new Date();
 const todayString = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 departureInput.min = todayString;
 returnInput.min = todayString;
+const allowedFlightDays = new Set([0, 3, 5]);
+
+function getLocalDate(dateString) {
+  return dateString ? new Date(`${dateString}T00:00:00`) : null;
+}
+
+function validateFlightDate(input, label) {
+  const date = getLocalDate(input.value);
+  if (!date) {
+    input.setCustomValidity("");
+    return true;
+  }
+
+  if (!allowedFlightDays.has(date.getDay())) {
+    input.setCustomValidity(`${label} must be Wednesday, Friday, or Sunday.`);
+    return false;
+  }
+
+  input.setCustomValidity("");
+  return true;
+}
+
+departureInput.title = "Available travel days: Wednesday, Friday, and Sunday";
+returnInput.title = "Available travel days: Wednesday, Friday, and Sunday";
 
 function isRoundTrip() {
   return document.querySelector('input[name="trip"]:checked').value === "round-trip";
@@ -22,7 +46,10 @@ function updateTripFields() {
   const roundTrip = isRoundTrip();
   returnInput.required = roundTrip;
   returnField.hidden = !roundTrip;
-  if (!roundTrip) returnInput.value = "";
+  if (!roundTrip) {
+    returnInput.value = "";
+    returnInput.setCustomValidity("");
+  }
 }
 
 function updatePassengerCount() {
@@ -41,7 +68,11 @@ tripRadios.forEach((radio) => radio.addEventListener("change", updateTripFields)
 departureInput.addEventListener("change", () => {
   returnInput.min = departureInput.value || todayString;
   if (returnInput.value && returnInput.value < departureInput.value) returnInput.value = "";
+  validateFlightDate(departureInput, "Departure");
+  if (returnInput.value) validateFlightDate(returnInput, "Return");
 });
+
+returnInput.addEventListener("change", () => validateFlightDate(returnInput, "Return"));
 
 document.querySelector(".swap-button").addEventListener("click", () => {
   const origin = originSelect.value;
@@ -73,6 +104,14 @@ document.addEventListener("click", (event) => {
 searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const message = searchForm.querySelector(".form-message");
+  const departureValid = validateFlightDate(departureInput, "Departure");
+  const returnValid = !isRoundTrip() || validateFlightDate(returnInput, "Return");
+  if (!departureValid || !returnValid) {
+    message.textContent = "Flights are available only on Wednesday, Friday, and Sunday.";
+    if (!departureValid) departureInput.reportValidity();
+    else if (!returnValid) returnInput.reportValidity();
+    return;
+  }
   if (originSelect.value === destinationSelect.value) {
     message.textContent = "Choose two different cities for your journey.";
     return;
@@ -236,14 +275,38 @@ function closeBookingFlow() {
 }
 
 function renderFlightSessions() {
-  const sessions = [
-    { period: "Morning", time: "08:30", arrive: "11:10", flight: "PRA 210" },
-    { period: "Afternoon", time: "14:15", arrive: "16:55", flight: "PRA 224" },
-    { period: "Evening", time: "19:40", arrive: "22:20", flight: "PRA 238" },
-  ];
+  const cityCodes = {
+    Nairobi: "NBO",
+    Mogadishu: "MGQ",
+    Juba: "JUB",
+  };
+  const routeCode = `${cityCodes[originSelect.value] || ""}-${cityCodes[destinationSelect.value] || ""}`;
+  const departureDay = getLocalDate(departureInput.value)?.getDay();
+  const schedules = {
+    3: [
+      { route: "NBO-MGQ", period: "Morning", time: "07.00", arrive: "08.30", flight: "PRA 101" },
+      { route: "MGQ-GGR", period: "Morning", time: "09.00", arrive: "10.30", flight: "PRA 102" },
+      { route: "GGR-MGQ", period: "Midday", time: "11.00", arrive: "12.30", flight: "PRA 103" },
+      { route: "MGQ-NBO", period: "Afternoon", time: "13.30", arrive: "15.00", flight: "PRA 104" },
+    ],
+    5: [
+      { route: "NBO-MGQ", period: "Morning", time: "07.00", arrive: "08.30", flight: "PRA 201" },
+      { route: "MGQ-NBO", period: "Morning", time: "10.30", arrive: "12.30", flight: "PRA 202" },
+      { route: "NBO-JUB", period: "Afternoon", time: "14.00", arrive: "15.30", flight: "PRA 203" },
+      { route: "JUB-NBO", period: "Evening", time: "17.00", arrive: "18.30", flight: "PRA 204" },
+    ],
+    0: [
+      { route: "NBO-MGQ", period: "Morning", time: "07.00", arrive: "08.30", flight: "PRA 301" },
+      { route: "MGQ-NBO", period: "Morning", time: "10.30", arrive: "12.30", flight: "PRA 302" },
+      { route: "NBO-JUB", period: "Afternoon", time: "15.00", arrive: "16.30", flight: "PRA 303" },
+      { route: "JUB-NBO", period: "Evening", time: "17.30", arrive: "19.00", flight: "PRA 304" },
+    ],
+  };
+  const sessions = (schedules[departureDay] || []).filter((session) => session.route === routeCode);
   selectedSession = null;
   selectSessionButton.disabled = true;
-  sessionGrid.innerHTML = sessions.map((session, index) => `
+  sessionGrid.innerHTML = sessions.length
+    ? sessions.map((session, index) => `
     <button type="button" class="flight-session" data-session="${index}">
       <span class="session-period">${session.period}</span>
       <span class="session-time">
@@ -254,7 +317,8 @@ function renderFlightSessions() {
       <span class="session-route">${originSelect.value} → ${destinationSelect.value}</span>
       <span class="session-direct">${session.flight} · Non-stop</span>
     </button>
-  `).join("");
+  `).join("")
+    : `<p class="session-unavailable">No scheduled flight is available for this route on ${["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][departureDay] || "the selected day"}.</p>`;
 
   sessionGrid.querySelectorAll(".flight-session").forEach((button) => {
     button.addEventListener("click", () => {
